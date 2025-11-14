@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/pages/css/style.css">
+</head>
+
+
+
+<body>
+
+<header class="header">
+    <div class="header_content">
+        <a class="header_logo" href="/pages/home" ><h2>EStore</h2></a>
+    </div>
+</header>
+
+<main class="index">
+    <div>
+        <h2 class="index_title">ВХОД</h2>
+        <form method="post" action="/pages/sign_in">
+            <label class="index_content">
+                <input class="field" name="username" type="text" placeholder="Email" required>
+            </label>
+            <label class="index_content">
+                <input class="field" name="password" type="password" placeholder="Password" required>
+            </label>
+            <div class="index_content">
+                <input class="btn" type="submit" value="Войти">
+            </div>
+            <p>Нет аккаунта? <a href="/pages/sign_up">Зарегистрироваться</a></p>
+
+        </form>
+    </div>
+
+</main>
+</body>
+</html>

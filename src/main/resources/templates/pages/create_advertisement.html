@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Создание объявления</title>
+
+    <link rel="stylesheet" href="/pages/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+</head>
+
+<header>
+
+    <div class="header">
+
+        <div class="header_content">
+            <div class="header_logo">
+                <a  href="/pages/home"><h2>EStore</h2></a>
+            </div>
+
+            <a href="/pages/profile"><h3>Мой профиль</h3></a>
+
+            <a href="/pages/advertisements"><h3>Мои объявления</h3></a>
+
+            <a href="/pages/create_advertisement"><h3>Создать объявление</h3></a>
+        </div>
+
+        <div class="header_content">
+            <a class="header-title-small" href="/logout"><h2>Выйти</h2></a>
+        </div>
+
+    </div>
+
+</header>
+
+<body>
+
+<main class="index">
+    <h2 class="index_title">СОЗДАНИЕ ОБЪЯВЛЕНИЯ</h2>
+    <form method="post" action="/pages/create_advertisement">
+
+        <label class="index_content">
+            <input class="field" name="title" type="text" placeholder="Title">
+        </label>
+        <label class="index_content">
+            <input class="field" name="description" type="text" placeholder="Description">
+        </label>
+        <label class="index_content">
+            <input class="field" name="price" type="text" placeholder="Price">
+        </label>
+        <label class="index_content">
+            <input class="field" name="text" type="text" placeholder="Information">
+        </label>
+        <div class="index_content">
+            <input class="btn" type="submit" value="Создать объявление" placeholder="Создать объявление">
+        </div>
+
+    </form>
+
+</main>
+
+
+
+</body>
+</html>

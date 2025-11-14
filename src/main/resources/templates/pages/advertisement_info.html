@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Объявление</title>
+
+    <link rel="stylesheet" href="/pages/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#post").submit(function(event) {
+                let advertisementId = $(this).attr('advertisementId');
+                let authorId = $(this).attr('authorId');
+                let content = $("#content").val();
+                $.ajax({
+                    method: 'POST',
+                    url: '/typical-advertisement',
+                    data: {
+                        advertisementId: advertisementId,
+                        authorId: authorId,
+                        content: content,
+                    },
+                    success: function() {
+                        window.location.href = '/advertisementInfo?advertisementId=' + advertisementId;
+                    }
+                })
+                event.preventDefault();
+            });
+
+            $(".delete-comment").click(function(event) {
+                let commentId = $(this).attr('commentId')
+                $.ajax({
+                    method: 'POST',
+                    url: '/deletecomment',
+                    data: {
+                        commentId: commentId,
+                    }
+                }).done(function() {
+                    $(this).parent().remove();
+                });
+                event.preventDefault();
+            })
+        });
+    </script>
+</head>
+
+<header>
+
+    <div class="header">
+
+        <div class="header_content">
+            <div class="header_logo">
+                <a  href="/pages/home"><h2>EStore</h2></a>
+            </div>
+
+            <a href="/pages/profile"><h3>Мой профиль</h3></a>
+
+            <a href="/pages/advertisements"><h3>Мои объявления</h3></a>
+
+            <a href="/pages/create_advertisement"><h3>Создать объявление</h3></a>
+        </div>
+
+        <div class="header_content">
+            <a class="header-title-small" href="/logout"><h2>Выйти</h2></a>
+        </div>
+
+    </div>
+
+</header>
+
+<body>
+
+<main>
+    <div class="container">
+        <form>
+            <div class="form-content">
+                <div class="thread-form-title">
+                    <div class="title">
+                        <span th:text="${advertisementDto.getTitle()}"></span>
+                    </div>
+                </div>
+                <div class="thread-form-description">
+                    <div class="title-2">
+                        <span th:text="${advertisementDto.getDescription()}"></span>
+                    </div>
+                </div>
+                <div class="thread-form-description">
+                    <div class="title-2">
+                        <span th:text="${advertisementDto.getPrice()}"></span>
+                    </div>
+                </div>
+                <div class="thread-form-description">
+                    <div class="title-2">
+                        <span th:text="${advertisementDto.getText()}"></span>
+                    </div>
+                </div>
+                <span class="thread-form-owner">
+                        <span th:text="${advertisementDto.getAuthor()}"></span>
+                    </span>
+            </div>
+        </form>
+
+        <div th:each="comment : ${comments}">
+            <div class="form-holder">
+                <form>
+                    <div class="form-content">
+                        <div class="thread-form-title">
+                            <div class="title">
+                                <span th:text="${comment.content}"></span>
+                            </div>
+                        </div>
+                        <div class="thread-form-description">
+                            <div class="title-2">
+                                <span th:text="${userService.getById(comment.getAuthorId().get().name()}"></span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <th:if th:if="${authService.isAdmin(user.id) || comment.authorId == user.id}">
+                    <button class="delete-message input-button" type="submit" th:attr="commentId=${comment.id}">Удалить</button>
+                </th:if>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+
+</html>

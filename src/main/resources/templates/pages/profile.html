@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Профиль</title>
+
+    <link rel="stylesheet" href="/pages/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+</head>
+
+<header>
+
+    <div class="header">
+
+        <div class="header_content">
+            <div class="header_logo">
+                <a  href="/pages/home"><h2>EStore</h2></a>
+            </div>
+
+            <a href="/pages/profile"><h3>Мой профиль</h3></a>
+
+            <a href="/pages/advertisements"><h3>Мои объявления</h3></a>
+
+            <a href="/pages/create_advertisement"><h3>Создать объявление</h3></a>
+        </div>
+
+        <div class="header_content">
+            <a class="header-title-small" href="/logout"><h2>Выйти</h2></a>
+        </div>
+
+    </div>
+
+</header>
+
+<body>
+
+<main class="index">
+
+    <div>
+        <div class="index">
+            <div class="index_content">
+                <div class="index_section">
+                    <div class="index_item">
+                        <img class="circle_big" src="/images/user_without_avatar.jpg" alt="profile_image">
+                    </div>
+                    <div class="index_item">
+                        <p class="logo_text_h2">Upload file: </p>
+                    </div>
+                    <div class="index_item">
+                        <form action="/profile" method="post" enctype="multipart/form-data">
+                            <br>
+                            <div>
+                                <label for="uploads">Choose file to upload:</label>
+                                <input id="uploads" type="file" name="file">
+                            </div>
+                            <br>
+                            <div style="align-content: center">
+                                <input class="btn" type="submit" value="Upload">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="index_section">
+                    <div class="index_field">
+                        <a class="logo_text_h1">Nickname:</a>
+                        <span class="field_small">
+                        <b th:text="${user.getNickname()}"></b>
+                    </span>
+                    </div>
+                    <div class="index_field">
+                        <a class="logo_text_h1">Email:</a>
+                        <span class="field_small">
+                        <b th:text="${user.getEmail()}"></b>
+                    </span>
+                    </div>
+                    <div class="index_field">
+                        <a class="logo_text_h1">Password:</a>
+                        <span class="field_small">
+                        <b th:text="${user.getPassword()}"></b>
+                    </span>
+                    </div>
+                    <br><br><br><br><br>
+                    <div class="index_field">
+                        <a href="/pages/edit_profile" class="btn">Edit profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

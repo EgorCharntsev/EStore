@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мои объявления</title>
+
+    <link rel="stylesheet" href="/pages/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("form").click(function () {
+                let advertisementId = $(this).attr('advertisementId')
+                location.href = 'pages/advertisements?advertisementId=' + advertisementId;
+            });
+
+            $("button").click(function (event) {
+                let advertisementId = $(this).attr('advertisementId')
+                $.ajax({
+                    method: 'POST',
+                    url: '/pages/advertisements',
+                    data: {
+                        advertisementId: advertisementId,
+                    }
+                })
+                event.preventDefault();
+                $(this).parent().remove();
+            })
+        });
+    </script>
+</head>
+
+<header>
+    <div class="header">
+        <div class="header_content">
+            <div class="header_logo">
+                <a  href="/pages/home"><h2>EStore</h2></a>
+            </div>
+            <a href="/pages/profile"><h3>Мой профиль</h3></a>
+            <a href="/pages/advertisements"><h3>Мои объявления</h3></a>
+            <a href="/pages/create_advertisement"><h3>Создать объявление</h3></a>
+        </div>
+        <div class="header_content">
+            <a class="header-title-small" href="/logout"><h2>Выйти</h2></a>
+        </div>
+    </div>
+</header>
+
+<body>
+
+<main class="index">
+
+    <h2 class="index_title" >ОБЪЯВЛЕНИЯ</h2>
+
+    <div class="index_content">
+        <div class="index_section">
+            <ul>
+                <li th:each="advertisementDto : ${advertisements}">
+                    <div class="post">
+                        <img class="post_image" src="/images/new_post_image.jpg" alt="Изображение объявления">
+                        <form method="post" action="/pages/advertisements">
+                            <div class="post_item">
+                                <div class="logo_text_h1">
+                                    <p type="text" th:text="*{advertisementDto.getTitle()}"></p>
+                                </div>
+                                <div class="logo_text_h2">
+                                    Описание: <h3 type="text" th:text="*{advertisementDto.getDescription}"></h3>
+                                </div>
+                                <div class="logo_text_h2">
+                                    Цена товара: <h3 type="number" th:text="*{advertisementDto.getPrice()}"></h3>
+                                </div>
+                                <div class="logo_text_h2">
+                                    Подробная информация: <h3 type="text" th:text="*{advertisementDto.getText()}" ></h3>
+                                </div>
+                            </div>
+                        </form>
+                        <button class="btn_small" type="submit" th:advertisementId="*{advertisementDto.getId()}" >Удалить</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
+
+</body>
+
+</html>
